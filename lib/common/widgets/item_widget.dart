@@ -109,15 +109,12 @@ class ItemWidget extends StatelessWidget {
                     ) : const SizedBox(),
                   ]),
                   const SizedBox(height: 2),
-
                   Row(children: [
-
                     Text(
                       PriceConverterHelper.convertPrice(item.price, discount: discount, discountType: discountType),
                       style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
                     SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-
                     discount > 0 ? Text(
                       PriceConverterHelper.convertPrice(item.price),
                       style: robotoBold.copyWith(

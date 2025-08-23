@@ -85,6 +85,7 @@ class Item {
   int? recommendedStatus;
   int? organicStatus;
   int? maxOrderQuantity;
+  String? sku;
   int? itemId;
   int? isPrescriptionRequired;
   int? brandId;
@@ -133,6 +134,7 @@ class Item {
     this.recommendedStatus,
     this.organicStatus,
     this.maxOrderQuantity,
+    this.sku,
     this.itemId,
     this.isPrescriptionRequired,
     this.brandId,
@@ -229,6 +231,7 @@ class Item {
     }
     recommendedStatus = json['recommended'] != null ? int.parse(json['recommended'].toString()) : 0;
     organicStatus = json['organic'];
+    sku = json['sku'];
     maxOrderQuantity = json['maximum_cart_quantity'] != null ? int.parse(json['maximum_cart_quantity'].toString()) : 0;
     itemId = json['item_id'] != null ? int.parse(json['item_id'].toString()) : null;
     isPrescriptionRequired = json['is_prescription_required'] != null ? int.parse(json['is_prescription_required'].toString()) : 0;
@@ -308,6 +311,7 @@ class Item {
     data['recommended'] = recommendedStatus;
     data['organic'] = organicStatus;
     data['maximum_cart_quantity'] = maxOrderQuantity;
+    data['sku'] = sku;
     data['item_id'] = itemId;
     data['is_prescription_required'] = isPrescriptionRequired;
     data['brand_id'] = brandId;

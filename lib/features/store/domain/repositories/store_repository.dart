@@ -126,7 +126,7 @@ class StoreRepository implements StoreRepositoryInterface {
   Future<Response> addItem(Item item, XFile? image, List<XFile> images, List<String> savedImages, Map<String, String> attributes, bool isAdd, String tags, String nutrition, String allergicIngredients, String genericName) async {
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
-      'price': item.price.toString(), 'discount': item.discount.toString(), 'veg': item.veg.toString(),
+      'price': item.price.toString(),'sku': item.sku.toString(), 'discount': item.discount.toString(), 'veg': item.veg.toString(),
       'discount_type': item.discountType!, 'category_id': item.categoryIds![0].id!,
       'translations': jsonEncode(item.translations), 'tags': tags, 'maximum_cart_quantity': item.maxOrderQuantity.toString(),
     });
@@ -183,7 +183,8 @@ class StoreRepository implements StoreRepositoryInterface {
     }
 
     fields.addAll({'removedImageKeys': jsonEncode(Get.find<StoreController>().removeImageList)});
-
+print("sameerrrrrrr");
+print(fields);
     Response response = await apiClient.postMultipartData(isAdd ? AppConstants.addItemUri : AppConstants.updateItemUri, fields,images0, handleError: false);
     return response;
   }

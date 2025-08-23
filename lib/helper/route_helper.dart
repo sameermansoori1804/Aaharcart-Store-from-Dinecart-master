@@ -161,7 +161,10 @@ class RouteHelper {
     if(itemModel == null) {
       return '$addItem?data=null';
     }
-    String data = base64Encode(utf8.encode(jsonEncode(itemModel.toJson())));
+    String data= base64Encode(utf8.encode(jsonEncode(itemModel.toJson())));
+    print("sameeeeeer");
+    print(itemModel.toJson());
+    print("sameeeeeer");
     return '$addItem?data=$data';
   }
   static String getCategoriesRoute() => categories;

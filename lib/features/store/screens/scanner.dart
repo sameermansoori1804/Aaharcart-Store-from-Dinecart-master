@@ -15,10 +15,12 @@ class _BarcodeScannerPageState extends State<BarcodeScannerPage> with SingleTick
   String result = 'No scan yet';
   late Animation<double> _animation;
   late AnimationController _controller;
+  String? fieldKey;
 
   @override
   void initState() {
     super.initState();
+    fieldKey = Get.arguments?['key'];
 
     _controller = AnimationController(
       duration: const Duration(seconds: 2),
@@ -55,12 +57,13 @@ class _BarcodeScannerPageState extends State<BarcodeScannerPage> with SingleTick
     if (res != null && res != '-1') {
       setState(() {
         result = res;
-
       });
-      Get.find<StoreController>().getItemList('1', 'all', willUpdate: false,search: res ?? "");
-      Get.back(); // Go back after showing the message
-
-
+      if (fieldKey == "sku") {
+        Get.back(result: res);
+      }else{
+        Get.find<StoreController>().getItemList('1', 'all', willUpdate: false,search: res ?? "");
+        Get.back(); // Go back after showing the message
+      }
 
     } else {
       Get.back(); // Go back after showing the message

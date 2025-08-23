@@ -97,6 +97,22 @@ class _UpdatePriceBottomSheetState extends State<UpdateFoodPriceBottomSheet> {
               isNumber: true,
               isEnabled: variationStockControllers.isEmpty,
             ),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+            Row(
+              children: [
+                Text(
+                  widget.item.discount?.toString() ?? '',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                ),
+                const SizedBox(width: 5), // spacing between discount & type
+                Text(
+                  widget.item.discountType?.toString() ?? '',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                ),
+              ],
+            )
+
           ]),
         ),
         SizedBox(height: variationStockControllers.isNotEmpty ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraLarge),

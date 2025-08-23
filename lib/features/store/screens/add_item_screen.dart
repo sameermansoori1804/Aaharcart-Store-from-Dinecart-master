@@ -29,6 +29,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart_store/features/store/widgets/food_variation_view_widget.dart';
 
+import '../../../helper/route_helper.dart';
+
 class AddItemScreen extends StatefulWidget {
   final Item? item;
   const AddItemScreen({super.key, required this.item});
@@ -44,6 +46,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
   final TextEditingController _stockController = TextEditingController();
   final TextEditingController _tagController = TextEditingController();
   final TextEditingController _maxOrderQuantityController = TextEditingController();
+  final TextEditingController _skuController = TextEditingController();
   final FocusNode _priceNode = FocusNode();
   final FocusNode _discountNode = FocusNode();
   TextEditingController _c = TextEditingController();
@@ -133,6 +136,10 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
     Get.find<StoreController>().setTag('', isClear: true);
     if(_update) {
       _item = Item.fromJson(widget.item!.toJson());
+      print("sjdlksjds");
+      print(_item);
+      print("sjdlksjds");
+
       if(_item.tags != null && _item.tags!.isNotEmpty){
 
         for (var tag in _item.tags!) {
@@ -143,6 +150,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
       _discountController.text = _item.discount.toString();
       _stockController.text = _item.stock.toString();
       _maxOrderQuantityController.text = _item.maxOrderQuantity.toString();
+      _skuController.text = _item.sku.toString() ?? '';
       _genericNameSuggestionController.text = (_item.genericName != null && _item.genericName!.isNotEmpty) ? _item.genericName![0]! : '';
       Get.find<StoreController>().setDiscountTypeIndex(_item.discountType == 'percent' ? 0 : 1, false);
       Get.find<StoreController>().setVeg(_item.veg == 1, false);
@@ -1089,7 +1097,62 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                           controller: _maxOrderQuantityController,
                           isNumber: true,
                         ),
-                        SizedBox(height: (_module.stock! || _module.unit!) ? Dimensions.paddingSizeExtraOverLarge : 0),
+                        SizedBox(height:Dimensions.paddingSizeDefault),
+
+                        Row(
+                          children: [
+                            // Expanded input field
+                            Expanded(
+                              child: CustomTextFieldWidget(
+                                hintText: 'sku'.tr,
+                                labelText: 'sku'.tr,
+                                controller: _skuController,
+                              ),
+                            ),
+
+                            const SizedBox(width: 8), // gap between input and button
+
+                            // Barcode scan button
+                            InkWell(
+                              onTap: () async {
+                                final scannedCode = await Get.toNamed(
+                                  RouteHelper.getBarcodeRoute(),
+                                  arguments: {"key": "sku"},
+                                );
+
+                                if (scannedCode != null && scannedCode.toString().isNotEmpty) {
+                                  _skuController.text = scannedCode.toString();
+                                }
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Theme.of(context).primaryColor,
+                                  border: Border.all(
+                                    color: Theme.of(context).cardColor,
+                                    width: 2,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withOpacity(0.2),
+                                      spreadRadius: 1,
+                                      blurRadius: 5,
+                                      offset: const Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                                child: Image.asset(
+                                  'assets/image/barcode-scan.png',
+                                  width: 21,
+                                  color: Theme.of(context).canvasColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height:Dimensions.paddingSizeExtraOverLarge),
 
                         (_module.stock! || _module.unit!) ? Row(children: [
                           _module.stock! ? Expanded(child: CustomTextFieldWidget(
@@ -1500,6 +1563,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                 onPressed: () {
                   String price = _priceController.text.trim();
                   String discount = _discountController.text.trim();
+                  String sku = _skuController.text.trim();
                   int maxOrderQuantity = _maxOrderQuantityController.text.isNotEmpty ? int.parse(_maxOrderQuantityController.text) : 0;
                   bool haveBlankVariant = false;
                   bool blankVariantPrice = false;
@@ -1628,6 +1692,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                     _item.isBasicMedicine = storeController.isBasicMedicine ? 1 : 0;
                     _item.price = double.parse(price);
                     _item.discount = double.parse(discount);
+                    _item.sku = sku ?? '';
                     _item.discountType = storeController.discountTypeIndex == 0 ? 'percent' : 'amount';
                     _item.categoryIds = [];
                     _item.maxOrderQuantity = maxOrderQuantity;

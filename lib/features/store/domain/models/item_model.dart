@@ -62,6 +62,7 @@ class Item {
   List<int?>? attributes;
   List<ChoiceOptions>? choiceOptions;
   double? price;
+  double? store_price;
   double? tax;
   double? discount;
   String? discountType;
@@ -111,6 +112,7 @@ class Item {
     this.attributes,
     this.choiceOptions,
     this.price,
+    this.store_price,
     this.tax,
     this.discount,
     this.discountType,
@@ -195,6 +197,7 @@ class Item {
       });
     }
     price = json['price']?.toDouble();
+    store_price = parseToDouble(json['store_price']);
     tax = json['tax']?.toDouble();
     discount = json['discount']?.toDouble();
     discountType = json['discount_type'];
@@ -284,6 +287,7 @@ class Item {
       data['choice_options'] = choiceOptions!.map((v) => v.toJson()).toList();
     }
     data['price'] = price;
+    data['store_price'] = store_price;
     data['tax'] = tax;
     data['discount'] = discount;
     data['discount_type'] = discountType;
@@ -330,6 +334,15 @@ class Item {
     data['common_condition_id'] = conditionId;
     return data;
   }
+}
+double? parseToDouble(dynamic value) {
+  if (value == null) return null;
+
+  if (value is double) return value;
+  if (value is int) return value.toDouble();
+  if (value is String) return double.tryParse(value);
+
+  return null;
 }
 
 class CategoryIds {

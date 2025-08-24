@@ -189,6 +189,7 @@ class StoreService implements StoreServiceInterface {
       }
       if(item != null && item.variations != null) {
         double? price = 0;
+        double? store_price = 0;
         int? stock = 0;
         for(Variation variation in item.variations!) {
           if(variation.type == value) {

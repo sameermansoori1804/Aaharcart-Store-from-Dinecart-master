@@ -246,6 +246,8 @@ class _StoreScreenState extends State<StoreScreen> with TickerProviderStateMixin
                 animation: _tabController!.animation!,
                 builder: (context, child) {
                   if (_tabController!.index == 0) {
+                    print("okkok");
+                    print(storeController.itemList);
                     return Get.find<ProfileController>().modulePermission!.item!
                         ? ItemViewWidget(scrollController: _scrollController, type: storeController.type, onVegFilterTap: (String type) {
                       Get.find<StoreController>().getItemList('1', type);

@@ -42,12 +42,14 @@ class AddItemScreen extends StatefulWidget {
 class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateMixin {
 
   final TextEditingController _priceController = TextEditingController();
+  final TextEditingController _storepriceController = TextEditingController();
   final TextEditingController _discountController = TextEditingController();
   final TextEditingController _stockController = TextEditingController();
   final TextEditingController _tagController = TextEditingController();
   final TextEditingController _maxOrderQuantityController = TextEditingController();
   final TextEditingController _skuController = TextEditingController();
   final FocusNode _priceNode = FocusNode();
+  final FocusNode _storepriceNode = FocusNode();
   final FocusNode _discountNode = FocusNode();
   TextEditingController _c = TextEditingController();
   TextEditingController _nutritionSuggestionController = TextEditingController();
@@ -147,6 +149,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
         }
       }
       _priceController.text = _item.price.toString();
+      _storepriceController.text = _item.store_price.toString();
       _discountController.text = _item.discount.toString();
       _stockController.text = _item.stock.toString();
       _maxOrderQuantityController.text = _item.maxOrderQuantity.toString();
@@ -185,6 +188,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
 
   void _validateDiscount() {
     double price = double.tryParse(_priceController.text) ?? 0.0;
+    double store_price = double.tryParse(_storepriceController.text) ?? 0.0;
     double discount = double.tryParse(_discountController.text) ?? 0.0;
 
     if (Get.find<StoreController>().discountTypeIndex == 0) {
@@ -1029,6 +1033,16 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                       children: [
 
                         CustomTextFieldWidget(
+                          hintText: 'store_price'.tr,
+                          labelText: 'store_price'.tr,
+                          controller: _storepriceController,
+                          focusNode: _storepriceNode,
+                          nextFocus: _priceNode,
+                          isAmount: true,
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+
+                        CustomTextFieldWidget(
                           hintText: 'price'.tr,
                           labelText: 'price'.tr,
                           controller: _priceController,
@@ -1562,6 +1576,7 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                 height: 50,
                 onPressed: () {
                   String price = _priceController.text.trim();
+                  String store_price = _storepriceController.text.trim();
                   String discount = _discountController.text.trim();
                   String sku = _skuController.text.trim();
                   int maxOrderQuantity = _maxOrderQuantityController.text.isNotEmpty ? int.parse(_maxOrderQuantityController.text) : 0;
@@ -1647,6 +1662,8 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                     showCustomSnackBar('select_a_category'.tr);
                   }else if(price.isEmpty) {
                     showCustomSnackBar('enter_item_price'.tr);
+                  }else if(store_price.isEmpty) {
+                    showCustomSnackBar('enter item store price'.tr);
                   }else if(discount.isEmpty) {
                     showCustomSnackBar('enter_item_discount'.tr);
                   }else if(haveBlankVariant) {
@@ -1691,6 +1708,8 @@ class _AddItemScreenState extends State<AddItemScreen> with TickerProviderStateM
                     _item.isHalal = storeController.isHalal ? 1 : 0;
                     _item.isBasicMedicine = storeController.isBasicMedicine ? 1 : 0;
                     _item.price = double.parse(price);
+                    _item.store_price = double.parse(store_price);
+
                     _item.discount = double.parse(discount);
                     _item.sku = sku ?? '';
                     _item.discountType = storeController.discountTypeIndex == 0 ? 'percent' : 'amount';

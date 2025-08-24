@@ -26,9 +26,14 @@ class StoreRepository implements StoreRepositoryInterface {
   Future<ItemModel?> getItemList(String offset, String type,{String search = ""}) async {
     ItemModel? itemModel;
     Response response = await apiClient.getData('${AppConstants.itemListUri}?offset=$offset&limit=10&type=$type&search=$search');
+
+    print("sameerere");
+    print(response.body);
+
     if(response.statusCode == 200) {
       itemModel = ItemModel.fromJson(response.body);
     }
+
     return itemModel;
   }
 
@@ -126,7 +131,7 @@ class StoreRepository implements StoreRepositoryInterface {
   Future<Response> addItem(Item item, XFile? image, List<XFile> images, List<String> savedImages, Map<String, String> attributes, bool isAdd, String tags, String nutrition, String allergicIngredients, String genericName) async {
     Map<String, String> fields = {};
     fields.addAll(<String, String>{
-      'price': item.price.toString(),'sku': item.sku.toString(), 'discount': item.discount.toString(), 'veg': item.veg.toString(),
+      'price': item.price.toString(),'store_price': item.store_price.toString(),'sku': item.sku.toString(), 'discount': item.discount.toString(), 'veg': item.veg.toString(),
       'discount_type': item.discountType!, 'category_id': item.categoryIds![0].id!,
       'translations': jsonEncode(item.translations), 'tags': tags, 'maximum_cart_quantity': item.maxOrderQuantity.toString(),
     });
